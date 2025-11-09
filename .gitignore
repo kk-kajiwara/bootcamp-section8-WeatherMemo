@@ -1,0 +1,113 @@
+# =========================
+# Node / Package managers
+# =========================
+**/node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# =========================
+# Frontend (Next.js / TS)
+# =========================
+frontend/.next/
+frontend/out/
+frontend/dist/
+frontend/.turbo/
+frontend/.vercel/
+frontend/.cache/
+frontend/build/
+frontend/coverage/
+frontend/tests/
+frontend/test-results/
+frontend/playwright-report/
+frontend/.playwright-cache/
+frontend/playwright/.cache/
+frontend/playwright/.videos/
+frontend/playwright/.screenshots/
+frontend/playwright/.trace/
+
+# =========================
+# Backend (FastAPI / Python)
+# =========================
+backend/__pycache__/
+backend/*.py[cod]
+backend/.pytest_cache/
+backend/.mypy_cache/
+backend/.ruff_cache/
+backend/.coverage
+backend/htmlcov/
+backend/.venv/
+backend/venv/
+backend/env/
+backend/secrets/            # ← 秘密鍵類（例: firebase_sa.json）ここに置く前提
+backend/test.db
+backend/*.sqlite
+backend/*.db
+backend/*.db-journal
+
+# Alembic: 迁移はコミット推奨。下は一時/キャッシュだけ
+backend/app/**/__pycache__/
+backend/alembic.ini         # (必要なら追跡、ここは残すことが多い)
+
+# =========================
+# Prisma / DB artifacts（もし将来Prisma使うなら）
+# =========================
+backend/prisma/*.db
+backend/prisma/*-journal
+backend/prisma/*shadow*.db
+
+# =========================
+# Env files（例外: *.example は残す）
+# =========================
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+backend/.env.docker
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# =========================
+# Docker / Infra
+# =========================
+docker-compose.override.yml
+infra/dbdata/
+infra/db/*.log
+infra/db/*.pid
+infra/db/*.conf
+
+# =========================
+# Logs
+# =========================
+**/logs/
+**/*.log
+**/*.log.*
+
+# =========================
+# OS / Editors
+# =========================
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+*.code-workspace
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# =========================
+# Keys / Certificates
+# =========================
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*.p12
+*.keystore
+# --- Firebase service account secrets ---
+backend/secrets/
+backend/secrets/*.json
